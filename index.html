@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaiYatra Rides - Divine Journey to Shirdi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --golden: #C9A227;
+            --saffron: #FF9933;
+            --maroon: #800020;
+        }
+        
+        .text-golden { color: var(--golden); }
+        .text-saffron { color: var(--saffron); }
+        .text-maroon { color: var(--maroon); }
+        .bg-golden { background-color: var(--golden); }
+        .bg-saffron { background-color: var(--saffron); }
+        .bg-maroon { background-color: var(--maroon); }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .glow-animation {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px rgba(201, 162, 39, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(201, 162, 39, 0.8)); }
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(128, 0, 32, 0.8), rgba(255, 153, 51, 0.3), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1578662996442-48f6010329b5?w=1920&h=1080&fit=crop&auto=format');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-dark border-b border-golden/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 glow-animation">
+                        <img src="/saiyatra_logo.png" alt="SaiYatra Rides" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-golden">SaiYatra</h1>
+                        <p class="text-xs text-saffron">Rides to Shirdi</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-golden transition-colors duration-200 font-medium">Home</a>
+                    <a href="#booking" class="text-gray-700 hover:text-golden transition-colors duration-200 font-medium">Book Ride</a>
+                    <a href="#hotels" class="text-gray-700 hover:text-golden transition-colors duration-200 font-medium">Hotels</a>
+                    <a href="#darshan" class="text-gray-700 hover:text-golden transition-colors duration-200 font-medium">Darshan Info</a>
+                    <a href="#about" class="text-gray-700 hover:text-golden transition-colors duration-200 font-medium">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-golden transition-colors duration-200 font-medium">Contact</a>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <div class="flex items-center space-x-2 text-sm text-gray-600">
+                        <i class="fas fa-phone text-golden"></i>
+                        <span>+91 7507021038</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-sm text-gray-600">
+                        <i class="fas fa-envelope text-golden"></i>
+                        <span>saiyatrarides26@gmail.com</span>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button class="md:hidden p-2 rounded-lg hover:bg-golden/10 transition-colors" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-golden text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="hidden md:hidden py-4 border-t border-golden/20">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-golden transition-colors duration-200 font-medium">Home</a>
+                <a href="#booking" class="block py-2 text-gray-700 hover:text-golden transition-colors duration-200 font-medium">Book Ride</a>
+                <a href="#hotels" class="block py-2 text-gray-700 hover:text-golden transition-colors duration-200 font-medium">Hotels</a>
+                <a href="#darshan" class="block py-2 text-gray-700 hover:text-golden transition-colors duration-200 font-medium">Darshan Info</a>
+                <a href="#about" class="block py-2 text-gray-700 hover:text-golden transition-colors duration-200 font-medium">About</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-golden transition-colors duration-200 font-medium">Contact</a>
+                <div class="mt-4 pt-4 border-t border-golden/20 space-y-2">
+                    <div class="flex items-center space-x-2 text-sm text-gray-600">
+                        <i class="fas fa-phone text-golden"></i>
+                        <span>+91 7507021038</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-sm text-gray-600">
+                        <i class="fas fa-envelope text-golden"></i>
+                        <span>saiyatrarides26@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="text-center text-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-6xl md:text-8xl font-bold mb-8">
+                <span class="block text-golden drop-shadow-2xl mb-2"> Divine Journey</span>
+                <span class="block text-saffron drop-shadow-2xl mb-4">to Shirdi</span>
+                <span class="text-3xl md:text-5xl text-white/95 font-light block">Starts with SaiYatra</span>
+            </h1>
+
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 mb-8 max-w-2xl mx-auto border border-golden/30">
+                <div class="flex items-center justify-center space-x-2 mb-3">
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <span class="text-golden font-bold text-lg">4.9/5.0 Rating</span>
+                    <span class="text-white/70">-</span>
+                    <span class="text-white font-semibold">2000+ Daily Devotees</span>
+                </div>
+                <p class="text-white text-center leading-relaxed">
+                    Experience divine travel with SaiYatra Rides. Your premium companion from Manmad Railway Station to the sacred doors of Shirdi Sai Baba Temple.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="#booking" class="px-10 py-5 bg-gradient-to-r from-golden via-saffron to-golden text-white font-bold rounded-full hover:shadow-2xl transition-all duration-500 flex items-center space-x-3 text-lg border-2 border-golden/50">
+                    <i class="fas fa-sparkles"></i>
+                    <span>Book Your Divine Journey</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#contact" class="px-10 py-5 bg-white/10 backdrop-blur-lg text-white font-semibold rounded-full border-2 border-golden hover:bg-golden hover:text-black transition-all duration-500 flex items-center space-x-3 text-lg">
+                    <i class="fas fa-star"></i>
+                    <span>Contact Us</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12">
+                <span class="text-golden">Book Your</span>
+                <span class="text-saffron"> Divine Journey</span>
+            </h2>
+            
+            <div class="max-w-2xl mx-auto bg-gradient-to-br from-golden/10 to-saffron/10 rounded-2xl p-8 border border-golden/30">
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-route text-golden mr-2"></i>Route
+                            </label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-golden focus:border-transparent">
+                                <option>Manmad Railway Station to Shirdi</option>
+                                <option>Shirdi to Manmad Railway Station</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-calendar text-golden mr-2"></i>Travel Date
+                            </label>
+                            <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-golden focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-users text-golden mr-2"></i>Passengers
+                            </label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-golden focus:border-transparent">
+                                <option>1 Passenger</option>
+                                <option>2 Passengers</option>
+                                <option>3 Passengers</option>
+                                <option>4 Passengers</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-car text-golden mr-2"></i>Vehicle Type
+                            </label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-golden focus:border-transparent">
+                                <option>Shared (Magic) - Budget Friendly</option>
+                                <option>Private Car - Premium Comfort</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="button" onclick="showBookingSummary()" class="w-full bg-gradient-to-r from-golden to-saffron text-white font-bold py-4 rounded-lg hover:shadow-lg transition-all duration-300">
+                            Continue to Booking
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotels Section -->
+    <section id="hotels" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12">
+                <span class="text-golden">Partner</span>
+                <span class="text-saffron"> Hotels</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=250&fit=crop" alt="Hotel" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-golden mb-2">Sai Baba Hotel</h3>
+                        <p class="text-gray-600 mb-4">Comfortable stay near temple with all amenities</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-saffron">Rs. 1,200</span>
+                            <button class="bg-golden text-white px-4 py-2 rounded-lg hover:bg-golden/80 transition-colors">
+                                <i class="fab fa-whatsapp mr-2"></i>Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1551882587-52d9a827c93a?w=400&h=250&fit=crop" alt="Hotel" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-golden mb-2">Shirdi Grand</h3>
+                        <p class="text-gray-600 mb-4">Luxury accommodation with divine ambiance</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-saffron">Rs. 2,500</span>
+                            <button class="bg-golden text-white px-4 py-2 rounded-lg hover:bg-golden/80 transition-colors">
+                                <i class="fab fa-whatsapp mr-2"></i>Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Darshan Section -->
+    <section id="darshan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12">
+                <span class="text-golden">Darshan</span>
+                <span class="text-saffron"> Information</span>
+            </h2>
+            
+            <div class="max-w-4xl mx-auto bg-gradient-to-br from-golden/10 to-saffron/10 rounded-2xl p-8 border border-golden/30">
+                <div class="text-center mb-8">
+                    <i class="fas fa-om text-6xl text-golden mb-4"></i>
+                    <h3 class="text-2xl font-bold text-maroon mb-4">Official Sai Baba Darshan Booking</h3>
+                    <p class="text-gray-700 mb-6">Book your darshan slots directly through the official Shirdi Sai Baba Sansthan Trust portal</p>
+                    <a href="https://online.sai.org.in/" target="_blank" class="inline-flex items-center bg-maroon text-white px-8 py-4 rounded-lg hover:bg-maroon/80 transition-colors">
+                        <i class="fas fa-external-link-alt mr-2"></i>
+                        Book Darshan Online
+                    </a>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                    <div class="bg-white/50 rounded-lg p-4">
+                        <h4 class="font-bold text-golden mb-2">Darshan Timings</h4>
+                        <p class="text-sm text-gray-700">Morning: 4:00 AM - 11:15 AM<br>Evening: 4:00 PM - 9:15 PM</p>
+                    </div>
+                    <div class="bg-white/50 rounded-lg p-4">
+                        <h4 class="font-bold text-golden mb-2">Special Darshan</h4>
+                        <p class="text-sm text-gray-700">VIP, Mukh Darshan, and special passes available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12">
+                <span class="text-golden">About</span>
+                <span class="text-saffron"> SaiYatra Rides</span>
+            </h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        SaiYatra Rides is your trusted companion for divine journeys to Shirdi. With over 5 years of service, we've helped thousands of devotees experience seamless travel to the sacred abode of Sai Baba.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-golden mb-2">2000+</div>
+                            <p class="text-gray-600">Daily Devotees</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-saffron mb-2">5+</div>
+                            <p class="text-gray-600">Years Service</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-maroon mb-2">4.9/5</div>
+                            <p class="text-gray-600">Customer Rating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12">
+                <span class="text-golden">Contact</span>
+                <span class="text-saffron"> Us</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <div class="bg-gradient-to-br from-golden/10 to-saffron/10 rounded-2xl p-8 border border-golden/30">
+                        <h3 class="text-2xl font-bold text-maroon mb-6">Get in Touch</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-phone text-golden w-6"></i>
+                                <div>
+                                    <div class="font-semibold">Phone</div>
+                                    <div class="text-gray-600">+91 7507021038</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-envelope text-golden w-6"></i>
+                                <div>
+                                    <div class="font-semibold">Email</div>
+                                    <div class="text-gray-600">saiyatrarides26@gmail.com</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-map-marker-alt text-golden w-6"></i>
+                                <div>
+                                    <div class="font-semibold">Office</div>
+                                    <div class="text-gray-600">Near Manmad Railway Station<br>Nashik, Maharashtra 423104</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="bg-gray-50 rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold text-maroon mb-6">Send Message</h3>
+                        <form class="space-y-4">
+                            <input type="text" placeholder="Your Name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-golden focus:border-transparent">
+                            <input type="email" placeholder="Your Email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-golden focus:border-transparent">
+                            <input type="tel" placeholder="Your Phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-golden focus:border-transparent">
+                            <textarea placeholder="Your Message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-golden focus:border-transparent"></textarea>
+                            <button type="submit" class="w-full bg-gradient-to-r from-golden to-saffron text-white font-bold py-4 rounded-lg hover:shadow-lg transition-all duration-300">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-b from-maroon to-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="/saiyatra_logo.png" alt="SaiYatra Rides" class="w-12 h-12 object-contain">
+                        <div>
+                            <h3 class="text-xl font-bold text-golden">SaiYatra</h3>
+                            <p class="text-sm text-saffron">Rides to Shirdi</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm">
+                        Your trusted partner for seamless journeys to Shirdi.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-golden mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#booking" class="text-gray-300 hover:text-saffron transition-colors">Book Ride</a></li>
+                        <li><a href="#hotels" class="text-gray-300 hover:text-saffron transition-colors">Hotels</a></li>
+                        <li><a href="#darshan" class="text-gray-300 hover:text-saffron transition-colors">Darshan Info</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-saffron transition-colors">About</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-golden mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#booking" class="text-gray-300 hover:text-saffron transition-colors">Manmad to Shirdi</a></li>
+                        <li><a href="#booking" class="text-gray-300 hover:text-saffron transition-colors">Shirdi to Manmad</a></li>
+                        <li><a href="#booking" class="text-gray-300 hover:text-saffron transition-colors">Shared Rides</a></li>
+                        <li><a href="#booking" class="text-gray-300 hover:text-saffron transition-colors">Private Cars</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-golden mb-4">Contact</h4>
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-phone text-saffron text-sm"></i>
+                            <span class="text-gray-300 text-sm">+91 7507021038</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-envelope text-saffron text-sm"></i>
+                            <span class="text-gray-300 text-sm">saiyatrarides26@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-golden/20 text-center">
+                <p class="text-gray-400 text-sm">
+                    © 2024 SaiYatra Rides. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        function showBookingSummary() {
+            alert('Booking feature coming soon! Call us at +91 7507021038 to book your ride.');
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
